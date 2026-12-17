@@ -93,7 +93,7 @@ form.addEventListener('submit', async ev => {
       await api('/api/produtos/' + editando.idProduto, 'PUT', corpo);
       mostrarMensagem('Produto alterado com sucesso.', 'sucesso');
     } else {
-      await api('/api/produtos', 'POST', corpo); // o responsável é o usuário logado
+      await api('/api/produtos', 'POST', corpo); 
       mostrarMensagem('Produto cadastrado com sucesso.', 'sucesso');
     }
     voltarAoCadastro();
