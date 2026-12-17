@@ -45,7 +45,7 @@ async function api(url, metodo = 'GET', corpo) {
 
   const texto = await resp.text();
   let dados = texto;
-  try { dados = texto ? JSON.parse(texto) : null; } catch { /* texto puro */ }
+  try { dados = texto ? JSON.parse(texto) : null; } catch {}
 
   if (!resp.ok) throw new Error(textoDoErro(resp.status, dados));
   return dados;
@@ -127,7 +127,7 @@ async function montarMenu() {
   lado.append(quem, sair);
   nav.appendChild(lado);
 
-  try { quem.textContent = 'Olá, ' + await api('/api/usuarios/logado'); } catch { /* sem sessão: api() já redireciona */ }
+  try { quem.textContent = 'Olá, ' + await api('/api/usuarios/logado'); } catch {}
 }
 
 document.addEventListener('DOMContentLoaded', montarMenu);
