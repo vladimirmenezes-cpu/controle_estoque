@@ -36,7 +36,7 @@ public class ProdutoService {
         produto.setUsuario(usuarioService.usuarioLogado());
         Produto salvo = produtoRepositorio.save(produto);
 
-        if (inicial > 0) { // o estoque inicial entra no histórico como uma ENTRADA
+        if (inicial > 0) { 
             Movimentacao m = new Movimentacao();
             m.setProduto(salvo);
             m.setUsuario(salvo.getUsuario());
